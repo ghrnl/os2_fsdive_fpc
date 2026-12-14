@@ -22,7 +22,7 @@
 program fsdive;
 
 {$APPTYPE GUI}
-{ MODE OBJFPC}
+
 {$R fsdive.rc}
 
 uses os2def, pmwin, pmgpi, mmbase, doscalls, dive, pmwindivext, pmbitmap,
@@ -47,10 +47,7 @@ type
 {$i FOURCC_const.pas}
 
 {$i ReadFile.pas}
-{ i ..\srcpas\ReadFile.pas}
 {$i DirectMoveMem.pas}
-{ i ..\srcpas\memcpy.pas}
-{ i ..\srcpas\DirectMoveMem.pas}
 
 const
   FOURCC_SCRN = 0;
@@ -60,7 +57,6 @@ const
   prtys_Thread                  = 2;
 
 {$i MyDlgProc.pas}
-{ i ..\srcpas\MyDlgProc.pas}
 {$i MyWindowProc.pas}
 
 var
@@ -150,6 +146,7 @@ begin
         WinDestroyMsgQueue( h_mq );
         WinTerminate( h_ab );
         // return( 1 );
+        halt( 1 );
     end;
 
     // Read bitmap files
@@ -165,6 +162,7 @@ begin
                         'usage: FSDIVE failed to open bitmaps [1].',
                         'Error!', 0, MB_OK or MB_MOVEABLE );
                 // return( 1 );
+                halt( 1 );
             end
             else
                 p_winData^.ulMaxFiles := p_winData^.ulMaxFiles +1;
@@ -185,6 +183,7 @@ begin
                     WinDestroyMsgQueue( h_mq );
                     WinTerminate( h_ab );
                     // return( 1 );
+                    halt( 1 );
                 end;
             end;
             p_winData^.ulMaxFiles := paramcount;
@@ -198,6 +197,7 @@ begin
             WinDestroyMsgQueue( h_mq );
             WinTerminate( h_ab );
             // return( 1 );
+            halt( 1 );
         end
     end;
 
